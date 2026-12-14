@@ -1,0 +1,61 @@
+$overlay: linear-gradient(rgba(47, 48, 58, 0.4), rgba(47, 48, 58, 0.4));
+
+.hero {
+  max-width: 1600px;
+  margin: 0 auto;
+  background-color: #2f303a;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  background-image: $overlay, url('../images/hero/hero-mob.jpg');
+  background-image: $overlay,
+    image-set(
+      url('../images/hero/hero-mob.jpg') 1x,
+      url('../images/hero/hero-mob@2x.jpg') 2x
+    );
+
+  @media (min-device-pixel-ratio: 2),
+    (min-resolution: 192dpi),
+    (min-resolution: 2dppx) {
+    background-image: $overlay, url('../images/hero/hero-mob@2x.jpg');
+  }
+
+
+  @media screen and (min-width: 768px) {
+    background-image: $overlay, url('../images/hero/hero-tab.jpg');
+    background-image: $overlay,
+      image-set(
+        url('../images/hero/hero-tab.jpg') 1x,
+        url('../images/hero/hero-tab@2x.jpg') 2x
+      );
+
+    @media (min-device-pixel-ratio: 2),
+      (min-resolution: 192dpi),
+      (min-resolution: 2dppx) {
+      background-image: $overlay, url('../images/hero/hero-tab@2x.jpg');
+    }
+  }
+
+  @media screen and (min-width: 1200px) {
+    background-image: $overlay, url('../images/hero/hero-desk.jpg');
+    background-image: $overlay,
+      image-set(
+        url('../images/hero/hero-desk.jpg') 1x,
+        url('../images/hero/hero-desk@2x.jpg') 2x
+      );
+
+    @media (min-device-pixel-ratio: 2),
+      (min-resolution: 192dpi),
+      (min-resolution: 2dppx) {
+      background-image: $overlay, url('../images/hero/hero-desk@2x.jpg');
+    }
+  }
+}
+
+.team__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
